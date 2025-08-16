@@ -128,6 +128,10 @@ def main():
     col1, col2, col3, col4 = st.columns(4)
     
     try:
+        if not isinstance(filtered_data, pd.DataFrame):
+            st.error("Data format error. Please refresh the page.")
+            return
+            
         processor = DataProcessor()
         
         # Calculate metrics
