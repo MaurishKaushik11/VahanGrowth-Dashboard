@@ -155,6 +155,39 @@ class DataProcessor:
             logger.error(f"YoY calculation failed: {str(e)}")
             return 0.0
     
+    def calculate_yoy_growth_by_group(self, df: pd.DataFrame, group_by: str = None) -> Dict:
+        """Calculate YoY growth by manufacturer or category"""
+        try:
+            if len(df) == 0:
+                return {}
+            
+            if group_by and group_by in df.columns:
+                # Calculate YoY for each group
+                result = {}
+                for group_value in df[group_by].unique():
+                    group_data = df[df[group_by] == group_value]
+                    yearly_data = group_data.groupby('year')['registrations'].sum().sort_index()
+                    
+                    if len(yearly_data) >= 2:
+                        latest = yearly_data.iloc[-1]
+                        previous = yearly_data.iloc[-2]
+                        if previous > 0:
+                            growth = ((latest - previous) / previous) * 100
+                            result[group_value] = round(growth, 2)
+                        else:
+                            result[group_value] = 0.0
+                    else:
+                        result[group_value] = 0.0
+                
+                return result
+            else:
+                # Overall YoY growth
+                return {'Overall': self.calculate_yoy_growth(df)}
+                
+        except Exception as e:
+            logger.error(f"YoY by group calculation failed: {str(e)}")
+            return {}
+    
     def calculate_qoq_growth(self, df: pd.DataFrame) -> float:
         """Calculate Quarter-over-Quarter growth rate"""
         try:
@@ -182,6 +215,40 @@ class DataProcessor:
         except Exception as e:
             logger.error(f"QoQ calculation failed: {str(e)}")
             return 0.0
+    
+    def calculate_qoq_growth_by_group(self, df: pd.DataFrame, group_by: str = None) -> Dict:
+        """Calculate QoQ growth by manufacturer or category"""
+        try:
+            if len(df) == 0:
+                return {}
+            
+            if group_by and group_by in df.columns:
+                # Calculate QoQ for each group
+                result = {}
+                for group_value in df[group_by].unique():
+                    group_data = df[df[group_by] == group_value]
+                    quarterly_data = group_data.groupby(['year', 'quarter'])['registrations'].sum().reset_index()
+                    quarterly_data = quarterly_data.sort_values(['year', 'quarter'])
+                    
+                    if len(quarterly_data) >= 2:
+                        latest = quarterly_data['registrations'].iloc[-1]
+                        previous = quarterly_data['registrations'].iloc[-2]
+                        if previous > 0:
+                            growth = ((latest - previous) / previous) * 100
+                            result[group_value] = round(growth, 2)
+                        else:
+                            result[group_value] = 0.0
+                    else:
+                        result[group_value] = 0.0
+                
+                return result
+            else:
+                # Overall QoQ growth
+                return {'Overall': self.calculate_qoq_growth(df)}
+                
+        except Exception as e:
+            logger.error(f"QoQ by group calculation failed: {str(e)}")
+            return {}
     
     def calculate_monthly_growth_rate(self, df: pd.DataFrame) -> float:
         """Calculate average monthly growth rate"""

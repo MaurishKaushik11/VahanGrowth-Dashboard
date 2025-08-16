@@ -356,7 +356,7 @@ class VahanDataCollector:
                             '4W': 8000
                         }
                         
-                        # Add manufacturer-specific variations
+                        # Add manufacturer-specific variations with realistic growth patterns
                         manufacturer_multiplier = {
                             'Maruti Suzuki': 1.5,
                             'Hyundai': 1.2,
@@ -364,11 +364,46 @@ class VahanDataCollector:
                             'Hero MotoCorp': 1.8,
                             'Bajaj Auto': 1.3,
                             'Honda': 1.2,
+                            'TVS Motor': 1.0,
+                            'Royal Enfield': 0.8,
+                            'Mahindra': 1.1,
+                            'Yamaha': 0.9
                         }.get(manufacturer, 1.0)
                         
+                        # Create different growth patterns per manufacturer and category
+                        growth_patterns = {
+                            ('Maruti Suzuki', '4W'): 1.15,  # Strong 4W growth
+                            ('Hero MotoCorp', '2W'): 1.12,  # Strong 2W growth
+                            ('Bajaj Auto', '3W'): 1.20,    # Dominant in 3W
+                            ('Tata Motors', '4W'): 1.08,   # Moderate 4W growth
+                            ('TVS Motor', '2W'): 1.10,     # Good 2W performance
+                            ('Honda', '2W'): 1.06,         # Slow but steady
+                            ('Hyundai', '4W'): 1.14,       # Strong 4W competitor
+                            ('Royal Enfield', '2W'): 0.95, # Declining market
+                            ('Mahindra', '4W'): 1.09,      # Utility vehicles
+                            ('Yamaha', '2W'): 1.05         # Moderate growth
+                        }
+                        
+                        # Apply year-over-year growth patterns
+                        year_growth = growth_patterns.get((manufacturer, category), 1.0)
+                        yearly_factor = year_growth ** (month_offset // 12)
+                        
+                        # Seasonal variations (stronger in certain months)
+                        seasonal_factor = 0.8 + (month_offset % 12) * 0.04
+                        if month_offset % 12 in [8, 9, 10]:  # Festival season boost
+                            seasonal_factor *= 1.2
+                        
+                        # Random variations to make data more realistic
+                        import random
+                        random.seed(hash(f"{manufacturer}_{category}_{month_offset}"))
+                        random_factor = 0.9 + random.random() * 0.2  # ±10% variation
+                        
                         registrations = int(
-                            base_registrations[category] * manufacturer_multiplier * 
-                            (0.8 + (month_offset % 12) * 0.04)  # Seasonal variation
+                            base_registrations[category] * 
+                            manufacturer_multiplier * 
+                            yearly_factor *
+                            seasonal_factor *
+                            random_factor
                         )
                         
                         record = {

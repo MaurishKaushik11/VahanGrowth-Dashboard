@@ -134,10 +134,27 @@ def main():
             
         processor = DataProcessor()
         
-        # Calculate metrics
+        # Calculate metrics with context-aware labels
         total_registrations = filtered_data['registrations'].sum() if 'registrations' in filtered_data.columns else 0
-        yoy_growth = processor.calculate_yoy_growth(filtered_data)
-        qoq_growth = processor.calculate_qoq_growth(filtered_data)
+        
+        # Show different growth metrics based on what's selected
+        if selected_manufacturer != 'All' and selected_category != 'All':
+            yoy_growth = processor.calculate_yoy_growth(filtered_data)
+            qoq_growth = processor.calculate_qoq_growth(filtered_data)
+            growth_context = f"{selected_manufacturer} - {selected_category}"
+        elif selected_manufacturer != 'All':
+            yoy_growth = processor.calculate_yoy_growth(filtered_data)
+            qoq_growth = processor.calculate_qoq_growth(filtered_data)
+            growth_context = f"{selected_manufacturer}"
+        elif selected_category != 'All':
+            yoy_growth = processor.calculate_yoy_growth(filtered_data)
+            qoq_growth = processor.calculate_qoq_growth(filtered_data)
+            growth_context = f"{selected_category} Category"
+        else:
+            yoy_growth = processor.calculate_yoy_growth(filtered_data)
+            qoq_growth = processor.calculate_qoq_growth(filtered_data)
+            growth_context = "Overall Market"
+        
         avg_monthly_growth = processor.calculate_monthly_growth_rate(filtered_data)
         
         with col1:
@@ -150,7 +167,7 @@ def main():
         with col2:
             yoy_color = "normal" if yoy_growth >= 0 else "inverse"
             st.metric(
-                "YoY Growth",
+                f"YoY Growth ({growth_context})",
                 f"{yoy_growth:.1f}%",
                 delta=f"{yoy_growth:.1f}%",
                 delta_color=yoy_color
@@ -159,7 +176,7 @@ def main():
         with col3:
             qoq_color = "normal" if qoq_growth >= 0 else "inverse"
             st.metric(
-                "QoQ Growth",
+                f"QoQ Growth ({growth_context})",
                 f"{qoq_growth:.1f}%",
                 delta=f"{qoq_growth:.1f}%",
                 delta_color=qoq_color
@@ -243,7 +260,7 @@ def main():
         except Exception as e:
             st.error(f"Error generating category chart: {str(e)}")
     
-    # Manufacturer Analysis
+    # Manufacturer Analysis with Growth Rates
     if 'manufacturer' in filtered_data.columns and selected_manufacturer == 'All':
         st.subheader("Top Manufacturers Performance")
         try:
@@ -258,10 +275,55 @@ def main():
                     labels={'total_registrations': 'Total Registrations', 'manufacturer': 'Manufacturer'}
                 )
                 st.plotly_chart(fig, use_container_width=True)
+                
+                # Show growth comparison when all manufacturers are displayed
+                st.subheader("Manufacturer Growth Comparison")
+                
+                col1, col2 = st.columns(2)
+                
+                with col1:
+                    st.write("**YoY Growth by Manufacturer:**")
+                    yoy_by_manufacturer = processor.calculate_yoy_growth_by_group(filtered_data, 'manufacturer')
+                    for manufacturer, growth in sorted(yoy_by_manufacturer.items(), key=lambda x: x[1], reverse=True)[:8]:
+                        color = "🟢" if growth >= 0 else "🔴"
+                        st.write(f"{color} {manufacturer}: {growth:.1f}%")
+                
+                with col2:
+                    st.write("**QoQ Growth by Manufacturer:**")
+                    qoq_by_manufacturer = processor.calculate_qoq_growth_by_group(filtered_data, 'manufacturer')
+                    for manufacturer, growth in sorted(qoq_by_manufacturer.items(), key=lambda x: x[1], reverse=True)[:8]:
+                        color = "🟢" if growth >= 0 else "🔴"
+                        st.write(f"{color} {manufacturer}: {growth:.1f}%")
             else:
                 st.info("No manufacturer data available")
         except Exception as e:
-            st.error(f"Error generating manufacturer chart: {str(e)}")
+            st.error(f"Error generating manufacturer analysis: {str(e)}")
+    
+    # Category Growth Comparison
+    if 'vehicle_category' in filtered_data.columns and selected_category == 'All':
+        st.subheader("Vehicle Category Growth Analysis")
+        
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            st.write("**YoY Growth by Category:**")
+            try:
+                yoy_by_category = processor.calculate_yoy_growth_by_group(filtered_data, 'vehicle_category')
+                for category, growth in sorted(yoy_by_category.items(), key=lambda x: x[1], reverse=True):
+                    color = "🟢" if growth >= 0 else "🔴"
+                    st.write(f"{color} {category}: {growth:.1f}%")
+            except Exception as e:
+                st.write("Unable to calculate category YoY growth")
+        
+        with col2:
+            st.write("**QoQ Growth by Category:**")
+            try:
+                qoq_by_category = processor.calculate_qoq_growth_by_group(filtered_data, 'vehicle_category')
+                for category, growth in sorted(qoq_by_category.items(), key=lambda x: x[1], reverse=True):
+                    color = "🟢" if growth >= 0 else "🔴"
+                    st.write(f"{color} {category}: {growth:.1f}%")
+            except Exception as e:
+                st.write("Unable to calculate category QoQ growth")
     
     # Investment Insights
     st.header("💡 Investment Insights")
@@ -308,6 +370,17 @@ def main():
         if st.button("Refresh Data"):
             st.cache_data.clear()
             st.rerun()
+            
+    # Add explanation about dynamic growth rates
+    st.info("""
+    💡 **How Growth Rates Work**: The YoY and QoQ growth rates shown above change dynamically based on your filter selections:
+    - **Overall Market**: When no filters are applied, shows combined growth across all manufacturers and categories
+    - **Specific Manufacturer**: When you select a manufacturer, shows growth rates specific to that brand
+    - **Specific Category**: When you select a vehicle category (2W/3W/4W), shows growth for that segment only
+    - **Combined Filters**: When both manufacturer and category are selected, shows highly specific growth rates
+    
+    Try changing the filters in the sidebar to see how different manufacturers and vehicle categories perform differently!
+    """)
     
     # Footer
     st.markdown("---")
