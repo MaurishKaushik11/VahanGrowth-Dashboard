@@ -12,7 +12,7 @@ from utils import format_number, calculate_growth_rate
 st.set_page_config(
     page_title="Vehicle Registration Analytics Dashboard",
     page_icon="🚗",
-    layout="wide",
+    layout="centered",
     initial_sidebar_state="expanded"
 )
 
@@ -392,3 +392,9 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+st.markdown("""
+<style>
+.block-container { max-width: 1100px; margin: 0 auto; }
+</style>
+""", unsafe_allow_html=True)

@@ -1,8 +1,8 @@
-# Vehicle Registration Analytics Dashboard
+﻿# Vehicle Registration Analytics Dashboard
 
 An investor-focused dashboard for analyzing vehicle registration trends using data from the Vahan Portal. This application provides comprehensive Year-over-Year (YoY) and Quarter-over-Quarter (QoQ) growth analysis with interactive visualizations.
 
-## 🚀 Features
+## ðŸš€ Features
 
 - **Real-time Data Collection**: Automated data collection from Vahan Portal (vahan.parivahan.gov.in)
 - **Growth Analytics**: YoY and QoQ growth calculations and trend analysis
@@ -12,14 +12,14 @@ An investor-focused dashboard for analyzing vehicle registration trends using da
 - **Data Export**: Export filtered data and charts for further analysis
 - **Performance Optimized**: Cached data processing for fast dashboard loading
 
-## 📊 Key Metrics
+## ðŸ“Š Key Metrics
 
 - **Vehicle Categories**: 2W (Two Wheeler), 3W (Three Wheeler), 4W (Four Wheeler)
 - **Growth Metrics**: YoY growth, QoQ growth, monthly trends
 - **Market Analysis**: Manufacturer market share, regional performance
 - **Investment Insights**: Trend analysis, opportunities, and risk assessment
 
-## 🛠️ Technical Stack
+## ðŸ› ï¸ Technical Stack
 
 - **Frontend**: Streamlit (Interactive web dashboard)
 - **Data Processing**: Pandas, NumPy
@@ -27,21 +27,21 @@ An investor-focused dashboard for analyzing vehicle registration trends using da
 - **Web Scraping**: Requests, BeautifulSoup, Trafilatura
 - **Data Analysis**: Statistical analysis and growth calculations
 
-## 📁 Project Structure
+## ðŸ“ Project Structure
 
 ```
-├── app.py                 # Main Streamlit dashboard application
-├── data_collector.py      # Vahan Portal data collection module
-├── data_processor.py      # Data processing and analytics engine
-├── utils.py              # Utility functions for formatting and calculations
-├── .streamlit/
-│   └── config.toml       # Streamlit server configuration
-├── README.md             # Project documentation
-├── pyproject.toml        # Python dependencies
-└── replit.md            # Technical architecture and preferences
+â”œâ”€â”€ app.py                 # Main Streamlit dashboard application
+â”œâ”€â”€ data_collector.py      # Vahan Portal data collection module
+â”œâ”€â”€ data_processor.py      # Data processing and analytics engine
+â”œâ”€â”€ utils.py              # Utility functions for formatting and calculations
+â”œâ”€â”€ .streamlit/
+â”‚   â””â”€â”€ config.toml       # Streamlit server configuration
+â”œâ”€â”€ README.md             # Project documentation
+â”œâ”€â”€ pyproject.toml        # Python dependencies
+â””â”€â”€ replit.md            # Technical architecture and preferences
 ```
 
-## 🚀 Quick Start
+## ðŸš€ Quick Start
 
 ### Prerequisites
 - Python 3.11+
@@ -53,7 +53,7 @@ An investor-focused dashboard for analyzing vehicle registration trends using da
 1. **Clone the repository**
    ```bash
    git clone <your-repo-url>
-   cd vehicle-registration-analytics
+   cd VahanGrowth-Dashboard
    ```
 
 2. **Install dependencies**
@@ -71,7 +71,7 @@ An investor-focused dashboard for analyzing vehicle registration trends using da
 4. **Access the dashboard**
    Open your browser and navigate to `http://localhost:5000`
 
-## 📊 Data Collection Strategy
+## ðŸ“Š Data Collection Strategy
 
 ### Primary Data Source
 - **Vahan Portal**: `vahan.parivahan.gov.in/vahan4dashboard`
@@ -90,7 +90,7 @@ An investor-focused dashboard for analyzing vehicle registration trends using da
 - Market share calculations based on total registrations per category
 - Growth rates calculated using standard YoY/QoQ methodologies
 
-## 🎯 Key Features for Investors
+## ðŸŽ¯ Key Features for Investors
 
 ### Dashboard Components
 1. **KPI Overview**: Total registrations, YoY/QoQ growth, monthly trends
@@ -105,7 +105,7 @@ An investor-focused dashboard for analyzing vehicle registration trends using da
 - **Manufacturer**: Drill down to specific brands
 - **Export Options**: CSV download for further analysis
 
-## 💡 Investment Insights
+## ðŸ’¡ Investment Insights
 
 The dashboard generates automatic insights based on data patterns:
 
@@ -124,7 +124,7 @@ The dashboard generates automatic insights based on data patterns:
 - Market concentration risks
 - Quarterly performance declines
 
-## 🔧 Technical Architecture
+## ðŸ”§ Technical Architecture
 
 ### Backend Components
 - **VahanDataCollector**: Web scraping and data acquisition
@@ -141,7 +141,7 @@ The dashboard generates automatic insights based on data patterns:
 - **Lazy Loading**: On-demand data collection
 - **Session Management**: Persistent HTTP connections
 
-## 📈 Usage Guide
+## ðŸ“ˆ Usage Guide
 
 ### Basic Navigation
 1. **Dashboard Overview**: Start with KPI metrics at the top
@@ -155,7 +155,7 @@ The dashboard generates automatic insights based on data patterns:
 - **Custom Date Ranges**: Select specific periods for comparison
 - **Drill-down Analysis**: Filter by manufacturer and category combinations
 
-## 🛠️ Development Notes
+## ðŸ› ï¸ Development Notes
 
 ### Code Organization
 - **Modular Architecture**: Separate concerns for data, processing, and UI
@@ -167,27 +167,27 @@ The dashboard generates automatic insights based on data patterns:
 - **Fallback Mechanisms**: Sample data generation when real data unavailable
 - **Anomaly Detection**: Statistical outlier identification
 
-## 📋 Feature Roadmap
+## ðŸ“‹ Feature Roadmap
 
 ### Phase 1 (Current)
-- ✅ Basic dashboard with KPI metrics
-- ✅ YoY/QoQ growth calculations
-- ✅ Interactive filtering and visualization
-- ✅ Investment insights generation
+- âœ… Basic dashboard with KPI metrics
+- âœ… YoY/QoQ growth calculations
+- âœ… Interactive filtering and visualization
+- âœ… Investment insights generation
 
 ### Phase 2 (Future)
-- 📅 State-wise regional analysis
-- 📅 Predictive growth modeling
-- 📅 Competitive benchmarking
-- 📅 Alert system for significant changes
+- ðŸ“… State-wise regional analysis
+- ðŸ“… Predictive growth modeling
+- ðŸ“… Competitive benchmarking
+- ðŸ“… Alert system for significant changes
 
 ### Phase 3 (Advanced)
-- 📅 API integration for real-time updates
-- 📅 Machine learning trend prediction
-- 📅 Portfolio optimization recommendations
-- 📅 Mobile-responsive design
+- ðŸ“… API integration for real-time updates
+- ðŸ“… Machine learning trend prediction
+- ðŸ“… Portfolio optimization recommendations
+- ðŸ“… Mobile-responsive design
 
-## 🎬 Demo Video
+## ðŸŽ¬ Demo Video
 
 A comprehensive walkthrough video explaining:
 - Dashboard functionality and navigation
@@ -195,20 +195,22 @@ A comprehensive walkthrough video explaining:
 - Technical implementation highlights
 - Data collection methodology
 
-**Video Link**: [Will be provided with submission]
+**Video Link**: https://www.loom.com/share/19104d0a03864a77a5463824caed277b
 
-## 📞 Support
+## ðŸ“ž Support
 
 For technical issues or questions:
 - Check the logs in the Streamlit interface
 - Review data quality metrics in the dashboard
 - Ensure stable internet connection for data collection
 
-## 📄 License
+## ðŸ“„ License
 
 This project is developed for educational and investment analysis purposes.
 
 ---
 
-**Built with ❤️ for investors seeking data-driven insights into the Indian vehicle market**
+**Built with â¤ï¸ for investors seeking data-driven insights into the Indian vehicle market**
+
+
 
