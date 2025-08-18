@@ -10,7 +10,7 @@
   "env": {
     "VITE_API_URL": "https://vahan-growth-dashboard.onrender.com"
   },
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/" }
+ "routes": [
+    { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
