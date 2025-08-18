@@ -10,7 +10,15 @@
   "env": {
     "VITE_API_URL": "https://vahan-growth-dashboard.onrender.com"
   },
+<<<<<<< HEAD
  "routes": [
     { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
+=======
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}
+>>>>>>> 8616257 (refactor: move app to repo root + add SPA routing (vercel.json))
